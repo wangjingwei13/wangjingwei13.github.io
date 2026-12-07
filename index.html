@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>汪警卫 · 校园小报</title>
+    <style>
+      :root {
+        --paper: #fbf8ee;
+        --paper-line: #d3e4f4;
+        --ink: #2a2f36;
+        --ink-soft: #5b6470;
+        --board: #2d5a46;
+        --board-deep: #1f4334;
+        --wood: #b98a52;
+        --wood-deep: #8a6238;
+        --chalk: #f6f4ea;
+        --chalk-yellow: #ffe27a;
+        --chalk-pink: #ff9aa8;
+        --chalk-blue: #9fd4ff;
+        --school-blue: #2f6fb5;
+        --school-red: #d8504a;
+        --card: #ffffff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif;
+        line-height: 1.75;
+        /* 作业本横线纸 */
+        background-color: var(--paper);
+        background-image: repeating-linear-gradient(
+          to bottom,
+          transparent 0,
+          transparent 31px,
+          var(--paper-line) 31px,
+          var(--paper-line) 32px
+        );
+      }
+
+      .wrap {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* ============ 黑板报头部 ============ */
+      .board {
+        padding: 34px 20px 0;
+      }
+
+      .board-frame {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 14px;
+        border-radius: 14px;
+        background: linear-gradient(145deg, #c99a62, var(--wood-deep));
+        box-shadow: 0 14px 30px rgba(40, 30, 15, 0.28),
+          inset 0 0 0 2px rgba(255, 255, 255, 0.18);
+      }
+
+      .board-face {
+        position: relative;
+        overflow: hidden;
+        border-radius: 6px;
+        padding: 46px 24px 40px;
+        text-align: center;
+        background: radial-gradient(
+            120% 90% at 20% 10%,
+            #3a7159 0%,
+            var(--board) 45%,
+            var(--board-deep) 100%
+          ),
+          var(--board);
+        box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.35);
+      }
+
+      /* 粉笔擦过的痕迹 */
+      .board-face::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: repeating-linear-gradient(
+          -12deg,
+          rgba(255, 255, 255, 0.045) 0,
+          rgba(255, 255, 255, 0.045) 2px,
+          transparent 2px,
+          transparent 26px
+        );
+        pointer-events: none;
+      }
+
+      .chalk-tag {
+        display: inline-block;
+        padding: 3px 14px;
+        border: 2px dashed rgba(246, 244, 234, 0.7);
+        border-radius: 999px;
+        color: var(--chalk-yellow);
+        font-size: 15px;
+        letter-spacing: 3px;
+      }
+
+      .board-face h1 {
+        position: relative;
+        margin: 18px 0 10px;
+        color: var(--chalk);
+        font-family: "KaiTi", "STKaiti", "楷体", "Microsoft YaHei", serif;
+        font-size: clamp(30px, 5vw, 48px);
+        font-weight: 700;
+        letter-spacing: 4px;
+        text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25),
+          0 0 12px rgba(255, 255, 255, 0.18);
+      }
+
+      .chalk-sub {
+        color: var(--chalk-blue);
+        font-family: "KaiTi", "STKaiti", "楷体", serif;
+        font-size: 20px;
+        letter-spacing: 6px;
+      }
+
+      .chalk-rule {
+        width: 180px;
+        height: 3px;
+        margin: 16px auto 0;
+        border-radius: 3px;
+        background: repeating-linear-gradient(
+          90deg,
+          var(--chalk-pink) 0 14px,
+          transparent 14px 22px
+        );
+        opacity: 0.85;
+      }
+
+      /* 粉笔槽 */
+      .tray {
+        max-width: 1040px;
+        margin: 0 auto;
+        height: 16px;
+        border-radius: 0 0 12px 12px;
+        background: linear-gradient(to bottom, var(--wood-deep), #6f4d2a);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .tray i {
+        width: 26px;
+        height: 7px;
+        border-radius: 2px;
+        display: block;
+      }
+
+      /* ============ 书签导航 ============ */
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+        margin: 26px 0 6px;
+      }
+
+      .tabs a {
+        padding: 8px 22px;
+        border-radius: 4px 4px 14px 14px;
+        background: #fff7c9;
+        color: #6a4d12;
+        text-decoration: none;
+        font-size: 17px;
+        font-weight: 600;
+        box-shadow: 0 4px 0 rgba(0, 0, 0, 0.08), 0 8px 14px rgba(0, 0, 0, 0.08);
+        border-left: 6px solid var(--school-red);
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .tabs a:nth-child(2) {
+        background: #d9ecff;
+        color: #184a7d;
+        border-left-color: var(--school-blue);
+      }
+
+      .tabs a:nth-child(3) {
+        background: #dff5e3;
+        color: #1f5b37;
+        border-left-color: #3f9a63;
+      }
+
+      .tabs a:nth-child(4) {
+        background: #ffe0dc;
+        color: #8a2a25;
+        border-left-color: #f08a3c;
+      }
+
+      .tabs a:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 0 rgba(0, 0, 0, 0.08), 0 12px 20px rgba(0, 0, 0, 0.12);
+      }
+
+      /* ============ 通用区块 ============ */
+      section {
+        padding: 34px 0 10px;
+      }
+
+      .sec-title {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin: 0 0 24px;
+        font-family: "KaiTi", "STKaiti", "楷体", serif;
+        font-size: 34px;
+        color: var(--ink);
+        letter-spacing: 3px;
+      }
+
+      .sec-title::before,
+      .sec-title::after {
+        content: "";
+        width: 56px;
+        height: 3px;
+        border-radius: 3px;
+        background: var(--school-blue);
+        opacity: 0.45;
+      }
+
+      .sec-title span {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: var(--school-red);
+        color: #fff;
+        font-size: 17px;
+        font-family: "Microsoft YaHei", sans-serif;
+        letter-spacing: 0;
+        box-shadow: 0 3px 0 #a5332e;
+      }
+
+      /* ============ 起源：课堂笔记 ============ */
+      .note {
+        position: relative;
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 30px 34px 30px 62px;
+        background: #fffdf6;
+        border-radius: 6px;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.1);
+        border: 1px solid #ece3cc;
+      }
+
+      /* 作业本红色竖线 */
+      .note::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 44px;
+        width: 2px;
+        background: rgba(216, 80, 74, 0.55);
+      }
+
+      /* 装订孔 */
+      .note::after {
+        content: "";
+        position: absolute;
+        left: 16px;
+        top: 34px;
+        bottom: 34px;
+        width: 14px;
+        background: radial-gradient(circle, var(--paper) 5px, transparent 6px)
+          center / 14px 44px repeat-y;
+      }
+
+      .note-label {
+        display: inline-block;
+        margin-bottom: 10px;
+        padding: 2px 12px;
+        background: var(--school-blue);
+        color: #fff;
+        font-size: 14px;
+        border-radius: 3px;
+        letter-spacing: 2px;
+      }
+
+      .note p {
+        margin: 0;
+        font-size: 19px;
+        text-indent: 2em;
+        color: #39404a;
+      }
+
+      /* 红笔批注 */
+      .note .remark {
+        margin-top: 14px;
+        text-align: right;
+        text-indent: 0;
+        font-family: "KaiTi", "STKaiti", "楷体", serif;
+        font-size: 20px;
+        color: var(--school-red);
+      }
+
+      /* ============ 人气榜：光荣榜 ============ */
+      .honor {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 22px 26px 18px;
+        background: #fffdf2;
+        border: 2px solid #efd68a;
+        border-radius: 12px;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.09);
+      }
+
+      .honor-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding-bottom: 12px;
+        margin-bottom: 8px;
+        border-bottom: 2px dashed #ecd9a0;
+      }
+
+      .honor-head h3 {
+        margin: 0;
+        font-family: "KaiTi", "STKaiti", "楷体", serif;
+        font-size: 26px;
+        letter-spacing: 3px;
+        color: #8a5a12;
+      }
+
+      .honor-meta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        color: var(--ink-soft);
+      }
+
+      .mode-chip {
+        padding: 2px 10px;
+        border-radius: 999px;
+        background: #e9f3ff;
+        color: #1d5b9c;
+        font-size: 13px;
+      }
+
+      .mode-chip.remote {
+        background: #e3f7e8;
+        color: #1f6b3a;
+      }
+
+      .refresh-btn {
+        padding: 3px 12px;
+        border: 1px solid #d8c489;
+        border-radius: 999px;
+        background: #fff;
+        color: #7a5a1c;
+        font-size: 13px;
+        cursor: pointer;
+      }
+
+      .refresh-btn:hover {
+        background: #fff5d6;
+      }
+
+      .honor-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .honor-item {
+        display: grid;
+        grid-template-columns: 40px 88px 1fr 62px;
+        align-items: center;
+        gap: 12px;
+        padding: 9px 0;
+        border-bottom: 1px dashed #efe3bd;
+      }
+
+      .honor-item:last-child {
+        border-bottom: none;
+      }
+
+      .honor-rank {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: #e9e4d3;
+        color: #7b6d4a;
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .honor-item.top1 .honor-rank {
+        background: #f5b301;
+        color: #fff;
+        box-shadow: 0 0 0 3px rgba(245, 179, 1, 0.25);
+      }
+
+      .honor-item.top2 .honor-rank {
+        background: #aab4c0;
+        color: #fff;
+      }
+
+      .honor-item.top3 .honor-rank {
+        background: #cf8a4e;
+        color: #fff;
+      }
+
+      .honor-name {
+        font-family: "KaiTi", "STKaiti", "楷体", serif;
+        font-size: 21px;
+        letter-spacing: 1px;
+      }
+
+      .honor-item.mine .honor-name::after {
+        content: "我的票";
+        margin-left: 6px;
+        padding: 1px 7px;
+        border-radius: 4px;
+        background: var(--school-red);
+        color: #fff;
+        font-family: "Microsoft YaHei", sans-serif;
+        font-size: 12px;
+        vertical-align: middle;
+      }
+
+      .honor-bar {
+        height: 12px;
+        border-radius: 6px;
+        background: #f2ecdb;
+        overflow: hidden;
+      }
+
+      .honor-bar i {
+        display: block;
+        width: 0;
+        height: 100%;
+        border-radius: 6px;
+        background: linear-gradient(90deg, #ffd166, var(--school-red));
+        transition: width 0.5s ease;
+      }
+
+      .honor-count {
+        text-align: right;
+        font-size: 14px;
+        color: var(--ink-soft);
+      }
+
+      .honor-count b {
+        font-size: 19px;
+        color: var(--school-red);
+      }
+
+      .vote-tip {
+        margin: 12px 0 0;
+        font-size: 14px;
+        color: var(--ink-soft);
+      }
+
+      .updated-at {
+        font-size: 13px;
+        color: #93a0ad;
+      }
+
+      .gh-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-top: 12px;
+        padding-top: 10px;
+        border-top: 1px dashed #ecd9a0;
+        font-size: 14px;
+        color: var(--ink-soft);
+      }
+
+      .gh-row[hidden] {
+        display: none;
+      }
+
+      .gh-row input {
+        width: 150px;
+        padding: 3px 9px;
+        border: 1px solid #d8c489;
+        border-radius: 6px;
+        background: #fff;
+        font-family: inherit;
+        font-size: 14px;
+      }
+
+      .gh-row button {
+        padding: 3px 12px;
+        border: none;
+        border-radius: 999px;
+        background: var(--school-blue);
+        color: #fff;
+        font-family: inherit;
+        font-size: 13px;
+        cursor: pointer;
+      }
+
+      .id-card.pending {
+        border-color: #f0a13c;
+        border-style: dashed;
+      }
+
+      .vote-btn.pending {
+        background: #f0a13c;
+        box-shadow: 0 3px 0 #c27a1f;
+      }
+
+      /* ============ 成员：学生证卡片 ============ */
+      .members {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 26px;
+      }
+
+      .id-card {
+        position: relative;
+        padding: 14px 14px 16px;
+        background: var(--card);
+        border-radius: 10px;
+        border: 2px solid #e4ebf3;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        transition: transform 0.2s ease, box-shadow 0.2s ease,
+          border-color 0.2s ease;
+      }
+
+      .id-card:hover {
+        transform: translateY(-6px) rotate(-0.6deg);
+        box-shadow: 0 16px 28px rgba(0, 0, 0, 0.16);
+      }
+
+      .id-card.voted {
+        border-color: var(--school-red);
+        box-shadow: 0 8px 20px rgba(216, 80, 74, 0.25);
+      }
+
+      /* 校徽色卡头 */
+      .id-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        padding-bottom: 8px;
+        border-bottom: 2px dashed #dbe4ee;
+        font-size: 13px;
+        color: var(--ink-soft);
+        letter-spacing: 1px;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--school-blue);
+        color: #fff;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .photo {
+        position: relative;
+        overflow: hidden;
+        border-radius: 6px;
+        background: #eef2f7;
+        border: 6px solid #fff;
+        box-shadow: 0 0 0 1px #dfe6ee;
+      }
+
+      .photo img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+        object-position: center top;
+      }
+
+      /* 钢印 */
+      .photo::after {
+        content: "2班";
+        position: absolute;
+        right: 8px;
+        bottom: 8px;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        border: 2px solid rgba(216, 80, 74, 0.75);
+        color: rgba(216, 80, 74, 0.85);
+        font-family: "KaiTi", "STKaiti", "楷体", serif;
+        font-size: 15px;
+        line-height: 38px;
+        text-align: center;
+        background: rgba(255, 255, 255, 0.55);
+        transform: rotate(-14deg);
+      }
+
+      /* ============ 老五彩蛋：点一下切换幼年照 ============ */
+      .photo--egg {
+        cursor: pointer;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
+      }
+
+      .photo--egg:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 0 0 1px #dfe6ee, 0 10px 20px rgba(45, 90, 70, 0.22);
+      }
+
+      .photo--egg:active {
+        transform: translateY(0) scale(0.985);
+      }
+
+      .photo--egg:focus-visible {
+        outline: 3px solid var(--school-blue);
+        outline-offset: 3px;
+      }
+
+      /* 「幼年老五」手写贴纸 */
+      .photo--egg .egg-tag {
+        position: absolute;
+        left: 8px;
+        bottom: 10px;
+        padding: 2px 10px 4px;
+        font-family: "KaiTi", "STKaiti", "楷体", serif;
+        font-size: 17px;
+        letter-spacing: 2px;
+        color: #7a2f18;
+        background: rgba(255, 236, 179, 0.94);
+        border: 1px dashed rgba(122, 47, 24, 0.55);
+        border-radius: 3px;
+        box-shadow: 0 2px 6px rgba(60, 40, 20, 0.22);
+        transform: rotate(-3deg);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.22s ease, transform 0.22s ease;
+        pointer-events: none;
+        white-space: nowrap;
+        z-index: 2;
+      }
+
+      .photo--egg.is-young .egg-tag {
+        opacity: 1;
+        visibility: visible;
+        transform: rotate(-3deg) translateY(-2px);
+      }
+
+      .photo--egg.is-young img {
+        animation: eggFade 0.34s ease;
+      }
+
+      @keyframes eggFade {
+        from {
+          opacity: 0.3;
+          transform: scale(1.03);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      .rank {
+        margin-top: 12px;
+        text-align: center;
+        font-family: "KaiTi", "STKaiti", "楷体", serif;
+        font-size: 26px;
+        letter-spacing: 3px;
+        color: var(--ink);
+      }
+
+      .rank small {
+        display: block;
+        margin-top: 2px;
+        font-family: "Microsoft YaHei", sans-serif;
+        font-size: 12px;
+        letter-spacing: 2px;
+        color: #93a0ad;
+      }
+
+      /* 投票区 */
+      .vote-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 12px;
+        padding-top: 10px;
+        border-top: 1px solid #eef2f7;
+      }
+
+      .vote-num {
+        font-size: 13px;
+        color: var(--ink-soft);
+      }
+
+      .vote-num b {
+        font-size: 20px;
+        color: var(--school-red);
+      }
+
+      .vote-btn {
+        padding: 5px 16px;
+        border: none;
+        border-radius: 999px;
+        background: var(--school-red);
+        color: #fff;
+        font-family: inherit;
+        font-size: 14px;
+        letter-spacing: 1px;
+        cursor: pointer;
+        box-shadow: 0 3px 0 #a5332e;
+        transition: transform 0.12s ease, box-shadow 0.12s ease,
+          background 0.2s ease;
+      }
+
+      .vote-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 0 #a5332e;
+      }
+
+      .vote-btn:active {
+        transform: translateY(2px);
+        box-shadow: 0 1px 0 #a5332e;
+      }
+
+      .vote-btn.done {
+        background: #3f9a63;
+        box-shadow: 0 3px 0 #2b6e45;
+        cursor: default;
+      }
+
+      .vote-btn.change {
+        background: #fff;
+        color: var(--school-red);
+        box-shadow: 0 0 0 1px var(--school-red) inset;
+      }
+
+      .vote-btn:disabled {
+        opacity: 0.6;
+        cursor: wait;
+      }
+
+      .vote-bar {
+        height: 8px;
+        margin-top: 9px;
+        border-radius: 6px;
+        background: #eef2f7;
+        overflow: hidden;
+      }
+
+      .vote-bar i {
+        display: block;
+        width: 0;
+        height: 100%;
+        border-radius: 6px;
+        background: linear-gradient(90deg, #ffc46b, var(--school-red));
+        transition: width 0.5s ease;
+      }
+
+      /* ============ 大合照：拍立得 ============ */
+      .polaroid {
+        position: relative;
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 16px 16px 22px;
+        background: #fff;
+        border-radius: 4px;
+        box-shadow: 0 16px 34px rgba(0, 0, 0, 0.18);
+        transform: rotate(-1.2deg);
+        transition: transform 0.25s ease;
+      }
+
+      .polaroid:hover {
+        transform: rotate(0deg) scale(1.01);
+      }
+
+      /* 胶带 */
+      .polaroid::before,
+      .polaroid::after {
+        content: "";
+        position: absolute;
+        width: 110px;
+        height: 30px;
+        background: rgba(255, 226, 122, 0.75);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+      }
+
+      .polaroid::before {
+        top: -14px;
+        left: -26px;
+        transform: rotate(-32deg);
+      }
+
+      .polaroid::after {
+        top: -14px;
+        right: -26px;
+        transform: rotate(32deg);
+      }
+
+      .polaroid img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 2px;
+        background: #eef2f7;
+      }
+
+      .polaroid figcaption {
+        margin-top: 14px;
+        text-align: center;
+        font-family: "KaiTi", "STKaiti", "楷体", serif;
+        font-size: 26px;
+        letter-spacing: 4px;
+        color: #39404a;
+      }
+
+      /* ============ 页脚：操场跑道 ============ */
+      footer {
+        margin-top: 60px;
+        padding: 26px 20px 34px;
+        text-align: center;
+        color: #fff;
+        background: var(--school-red);
+        background-image: repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.14) 0 2px,
+          transparent 2px 64px
+        );
+        border-top: 8px solid #fff;
+      }
+
+      footer strong {
+        display: block;
+        font-family: "KaiTi", "STKaiti", "楷体", serif;
+        font-size: 24px;
+        letter-spacing: 4px;
+      }
+
+      footer span {
+        font-size: 14px;
+        opacity: 0.9;
+        letter-spacing: 2px;
+      }
+
+      /* ============ 提示条 ============ */
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 34px;
+        z-index: 99;
+        padding: 10px 24px;
+        border-radius: 999px;
+        background: var(--board);
+        color: var(--chalk);
+        font-size: 16px;
+        letter-spacing: 1px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        opacity: 0;
+        pointer-events: none;
+        transform: translate(-50%, 16px);
+        transition: opacity 0.25s ease, transform 0.25s ease;
+      }
+
+      .toast.show {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+
+      @media (max-width: 600px) {
+        .note {
+          padding: 24px 20px 24px 52px;
+        }
+        .note p {
+          font-size: 17px;
+        }
+        .sec-title {
+          font-size: 28px;
+        }
+        .honor {
+          padding: 18px 16px 14px;
+        }
+        .honor-item {
+          grid-template-columns: 32px 70px 1fr 54px;
+          gap: 8px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 黑板报 -->
+    <header class="board">
+      <div class="board-frame">
+        <div class="board-face">
+          <div class="chalk-tag">校园小报 · 班级档案</div>
+          <h1>你好，这是一个关于介绍汪警卫的网页</h1>
+          <div class="chalk-sub">—— 2 班 · 大院 ——</div>
+          <div class="chalk-rule"></div>
+        </div>
+      </div>
+      <div class="tray">
+        <i style="background: #f6f4ea"></i>
+        <i style="background: #ffe27a"></i>
+        <i style="background: #ff9aa8"></i>
+        <i style="background: #9fd4ff"></i>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <a href="#origin">我们的起源</a>
+      <a href="#honor">人气榜</a>
+      <a href="#members">成员介绍</a>
+      <a href="#group">大合照</a>
+    </nav>
+
+    <main class="wrap">
+      <!-- 起源 -->
+      <section id="origin">
+        <h2 class="sec-title"><span>1</span>我们的起源</h2>
+        <div class="note">
+          <div class="note-label">课堂笔记</div>
+          <p>
+            高中时期，我们根据某次换座位后每个人和大圣女的位置远近排列，排出了汪警卫的大小辈分，成立了大院。大院是2班最强的情报网，基本就是一个黑社会性质的不务正业的小组织
+          </p>
+          <p class="remark">—— 记于 2 班</p>
+        </div>
+      </section>
+
+      <!-- 人气榜 -->
+      <section id="honor">
+        <h2 class="sec-title"><span>2</span>人气榜</h2>
+        <div class="honor">
+          <div class="honor-head">
+            <h3>光荣榜</h3>
+            <div class="honor-meta">
+              <span id="modeChip" class="mode-chip">本机模式</span>
+              <span>共 <b id="totalVotes">0</b> 票</span>
+              <span id="updatedAt" class="updated-at"></span>
+              <button id="refreshBtn" class="refresh-btn" type="button">刷新票数</button>
+            </div>
+          </div>
+          <ol class="honor-list" id="honorList"></ol>
+          <p class="vote-tip" id="voteTip">
+            每人只有一票，投出去就不能反悔；想换人可以直接点别人的「改投」。
+          </p>
+          <div class="gh-row" id="ghRow" hidden>
+            <label for="ghUser">你的 GitHub 用户名：</label>
+            <input id="ghUser" type="text" placeholder="例如 octocat" autocomplete="off" />
+            <button id="ghSave" type="button">记住</button>
+            <span id="ghHint">填了才能显示「我的票」</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 成员 -->
+      <section id="members">
+        <h2 class="sec-title"><span>3</span>成员介绍</h2>
+        <div class="members">
+          <article class="id-card" data-id="01" data-name="大哥">
+            <div class="id-head"><span>大院成员</span><span class="badge">01</span></div>
+            <div class="photo">
+              <img src="https://i.imgs.ovh/2026/12/02/4c5ef9a70f69eff19fba7f635f935fcb.jpg" alt="大哥" />
+            </div>
+            <div class="rank">大哥<small>辈分 · 老大</small></div>
+            <div class="vote-row">
+              <span class="vote-num"><b class="count">0</b> 票</span>
+              <button class="vote-btn" type="button">投一票</button>
+            </div>
+            <div class="vote-bar"><i></i></div>
+          </article>
+
+          <article class="id-card" data-id="02" data-name="二哥">
+            <div class="id-head"><span>大院成员</span><span class="badge">02</span></div>
+            <div class="photo">
+              <img src="https://i.imgs.ovh/2026/12/02/cf2c6ef94d69b7c23a62c07d0d532ee0.jpg" alt="二哥" />
+            </div>
+            <div class="rank">二哥<small>辈分 · 第二</small></div>
+            <div class="vote-row">
+              <span class="vote-num"><b class="count">0</b> 票</span>
+              <button class="vote-btn" type="button">投一票</button>
+            </div>
+            <div class="vote-bar"><i></i></div>
+          </article>
+
+          <article class="id-card" data-id="03" data-name="三哥">
+            <div class="id-head"><span>大院成员</span><span class="badge">03</span></div>
+            <div class="photo">
+              <img src="https://i.imgs.ovh/2026/12/07/1af59ed3a20394a5e916627b869d77f0.jpg" alt="三哥" />
+            </div>
+            <div class="rank">三哥<small>辈分 · 第三</small></div>
+            <div class="vote-row">
+              <span class="vote-num"><b class="count">0</b> 票</span>
+              <button class="vote-btn" type="button">投一票</button>
+            </div>
+            <div class="vote-bar"><i></i></div>
+          </article>
+
+          <article class="id-card" data-id="04" data-name="老四">
+            <div class="id-head"><span>大院成员</span><span class="badge">04</span></div>
+            <div class="photo">
+              <img src="https://i.imgs.ovh/2026/12/07/f56081cbd5ab2827b8586f9f326930b7.jpg" alt="老四" />
+            </div>
+            <div class="rank">老四<small>辈分 · 第四</small></div>
+            <div class="vote-row">
+              <span class="vote-num"><b class="count">0</b> 票</span>
+              <button class="vote-btn" type="button">投一票</button>
+            </div>
+            <div class="vote-bar"><i></i></div>
+          </article>
+
+          <article class="id-card" data-id="05" data-name="老五">
+            <div class="id-head"><span>大院成员</span><span class="badge">05</span></div>
+            <div
+              class="photo photo--egg"
+              id="photo-05"
+              data-orig="https://i.imgs.ovh/2026/12/07/b4f79bde44c061d388d4ab212a92be2a.jpg"
+              data-egg="https://i.imgs.ovh/2026/12/07/5e24033677fabf13a42e463ad214f066.jpg"
+              role="button"
+              tabindex="0"
+              aria-pressed="false"
+              title="点一下，看看小时候的老五"
+            >
+              <img src="https://i.imgs.ovh/2026/12/07/b4f79bde44c061d388d4ab212a92be2a.jpg" alt="老五" />
+              <span class="egg-tag">幼年老五</span>
+            </div>
+            <div class="rank">老五<small>辈分 · 第五</small></div>
+            <div class="vote-row">
+              <span class="vote-num"><b class="count">0</b> 票</span>
+              <button class="vote-btn" type="button">投一票</button>
+            </div>
+            <div class="vote-bar"><i></i></div>
+          </article>
+
+          <article class="id-card" data-id="06" data-name="老六">
+            <div class="id-head"><span>大院成员</span><span class="badge">06</span></div>
+            <div class="photo">
+              <img src="https://i.imgs.ovh/2026/12/07/046ccfdee84fd621e5cc0ccc52328427.jpg" alt="老六" />
+            </div>
+            <div class="rank">老六<small>辈分 · 第六</small></div>
+            <div class="vote-row">
+              <span class="vote-num"><b class="count">0</b> 票</span>
+              <button class="vote-btn" type="button">投一票</button>
+            </div>
+            <div class="vote-bar"><i></i></div>
+          </article>
+
+          <article class="id-card" data-id="07" data-name="老七">
+            <div class="id-head"><span>大院成员</span><span class="badge">07</span></div>
+            <div class="photo">
+              <img src="https://i.imgs.ovh/2026/12/07/d19cc4df1713275cbb7db1d549458e83.jpg" alt="老七" />
+            </div>
+            <div class="rank">老七<small>辈分 · 第七</small></div>
+            <div class="vote-row">
+              <span class="vote-num"><b class="count">0</b> 票</span>
+              <button class="vote-btn" type="button">投一票</button>
+            </div>
+            <div class="vote-bar"><i></i></div>
+          </article>
+
+          <article class="id-card" data-id="08" data-name="老八">
+            <div class="id-head"><span>大院成员</span><span class="badge">08</span></div>
+            <div class="photo">
+              <img src="https://i.imgs.ovh/2026/12/02/723be790fe7846fc4fe3a200f60b213a.jpg" alt="老八" />
+            </div>
+            <div class="rank">老八<small>辈分 · 第八</small></div>
+            <div class="vote-row">
+              <span class="vote-num"><b class="count">0</b> 票</span>
+              <button class="vote-btn" type="button">投一票</button>
+            </div>
+            <div class="vote-bar"><i></i></div>
+          </article>
+
+          <article class="id-card" data-id="09" data-name="九儿">
+            <div class="id-head"><span>大院成员</span><span class="badge">09</span></div>
+            <div class="photo">
+              <img src="https://i.imgs.ovh/2026/12/07/7b6fd261c8f3f546ffb804290cea70c1.jpg" alt="九儿" />
+            </div>
+            <div class="rank">九儿<small>辈分 · 第九</small></div>
+            <div class="vote-row">
+              <span class="vote-num"><b class="count">0</b> 票</span>
+              <button class="vote-btn" type="button">投一票</button>
+            </div>
+            <div class="vote-bar"><i></i></div>
+          </article>
+
+          <article class="id-card" data-id="10" data-name="老十">
+            <div class="id-head"><span>大院成员</span><span class="badge">10</span></div>
+            <div class="photo">
+              <img src="https://i.imgs.ovh/2026/12/02/c8fe5a8966cb1c0b4ebc34023db14670.jpg" alt="老十" />
+            </div>
+            <div class="rank">老十<small>辈分 · 第十</small></div>
+            <div class="vote-row">
+              <span class="vote-num"><b class="count">0</b> 票</span>
+              <button class="vote-btn" type="button">投一票</button>
+            </div>
+            <div class="vote-bar"><i></i></div>
+          </article>
+
+          <article class="id-card" data-id="13" data-name="老十三">
+            <div class="id-head"><span>大院成员</span><span class="badge">13</span></div>
+            <div class="photo">
+              <img src="https://i.imgs.ovh/2026/12/07/6299ac7a924a72044019556d64484591.png" alt="老十三" />
+            </div>
+            <div class="rank">老十三<small>辈分 · 第十三</small></div>
+            <div class="vote-row">
+              <span class="vote-num"><b class="count">0</b> 票</span>
+              <button class="vote-btn" type="button">投一票</button>
+            </div>
+            <div class="vote-bar"><i></i></div>
+          </article>
+
+          <article class="id-card" data-id="15" data-name="老十五">
+            <div class="id-head"><span>大院成员</span><span class="badge">15</span></div>
+            <div class="photo">
+              <img src="https://i.imgs.ovh/2026/12/07/a7b6989c73882bc343e14b6444a78625.jpg" alt="老十五" />
+            </div>
+            <div class="rank">老十五<small>辈分 · 第十五</small></div>
+            <div class="vote-row">
+              <span class="vote-num"><b class="count">0</b> 票</span>
+              <button class="vote-btn" type="button">投一票</button>
+            </div>
+            <div class="vote-bar"><i></i></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 大合照 -->
+      <section id="group">
+        <h2 class="sec-title"><span>4</span>大合照</h2>
+        <figure class="polaroid">
+          <img
+            src="https://i.imgs.ovh/2026/12/02/18ae24ad8bd439a4ee52ae9ab8b4ea7d.jpg"
+            alt="汪警卫的大合照"
+          />
+          <figcaption>汪警卫的大合照</figcaption>
+        </figure>
+      </section>
+    </main>
+
+    <footer>
+      <strong>2 班 · 大院</strong>
+      <span>汪警卫 · 校园小报</span>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+      /* =====================================================================
+       * 人气投票
+       *
+       * 票的存法：每张票是「投票人ID → 被投的成员编号」这样一条记录。
+       * 同一个浏览器只会生成一个投票人ID，所以一个人只有一票；
+       * 改投就是把这个 ID 指向新的成员，不会多出票。
+       *
+       * 三种存储模式：
+       *   1) 本机模式（默认）：票存在自己浏览器的 localStorage 里。
+       *      不用联网、不会坏，但别人的票你看不到。
+       *   2) 联网模式：把下面 REMOTE_DB_URL 填成 Firebase 实时数据库地址。
+       *   3) GitHub 同步（推荐）：网页放到 GitHub Pages 上后自动启用。
+       *      投票 = 用自己的 GitHub 账号提交一条标题为 vote:编号 的 issue，
+       *      GitHub Actions 统计后把结果写回仓库的 votes.json，网页再读它。
+       *      全程只用 GitHub，不需要任何密钥。
+       * ===================================================================== */
+      const REMOTE_DB_URL = ""; // 例：https://你的项目-default-rtdb.firebaseio.com
+
+      /* GitHub 同步：留空会自动从网址（你的用户名.github.io/仓库名）识别 */
+      const GITHUB_OWNER = "";
+      const GITHUB_REPO = "";
+      const GITHUB_BRANCH = "main";
+
+      const VOTER_KEY = "wj_voter_id"; // 投票人ID，存在本机
+      const LOCAL_KEY = "wj_ballots"; // 本机模式下的票箱
+      const GH_USER_KEY = "wj_gh_user"; // GitHub 同步模式下，我填的用户名
+      const PENDING_KEY = "wj_pending_vote"; // 已发起但还没确认生效的票
+
+      const cards = Array.from(document.querySelectorAll(".id-card"));
+      const members = cards.map((card, index) => ({
+        id: card.dataset.id,
+        name: card.dataset.name,
+        order: index,
+        card: card,
+        btn: card.querySelector(".vote-btn"),
+        countEl: card.querySelector(".count"),
+        barEl: card.querySelector(".vote-bar i")
+      }));
+
+      const honorList = document.getElementById("honorList");
+      const totalEl = document.getElementById("totalVotes");
+      const modeChip = document.getElementById("modeChip");
+      const voteTip = document.getElementById("voteTip");
+      const toastEl = document.getElementById("toast");
+      const refreshBtn = document.getElementById("refreshBtn");
+      const updatedAtEl = document.getElementById("updatedAt");
+      const ghRow = document.getElementById("ghRow");
+      const ghUserInput = document.getElementById("ghUser");
+      const ghSaveBtn = document.getElementById("ghSave");
+      const ghHint = document.getElementById("ghHint");
+
+      let ballots = {}; // { 投票人: 成员编号 }
+      let myVote = null; // 我投给了谁
+      let pending = localStorage.getItem(PENDING_KEY) || null; // 已发起、待确认
+      let updatedAt = ""; // votes.json 的生成时间
+      let ghError = false; // GitHub 模式下有没有读到 votes.json
+      let busy = false;
+
+      /* ---------- 投票人ID：每个浏览器一个 ---------- */
+      function getVoterId() {
+        let id = localStorage.getItem(VOTER_KEY);
+        if (!id) {
+          id =
+            "v" +
+            Math.random().toString(36).slice(2, 10) +
+            Date.now().toString(36);
+          localStorage.setItem(VOTER_KEY, id);
+        }
+        return id;
+      }
+
+      /* ---------- 两种存储 ---------- */
+      const localStore = {
+        name: "local",
+        async load() {
+          try {
+            return JSON.parse(localStorage.getItem(LOCAL_KEY)) || {};
+          } catch (e) {
+            return {};
+          }
+        },
+        async save(voterId, memberId) {
+          const all = await this.load();
+          all[voterId] = memberId;
+          localStorage.setItem(LOCAL_KEY, JSON.stringify(all));
+          return all;
+        }
+      };
+
+      const remoteBase = REMOTE_DB_URL.replace(/\/+$/, "");
+      const remoteStore = {
+        name: "remote",
+        async load() {
+          const res = await fetch(remoteBase + "/ballots.json");
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return (await res.json()) || {};
+        },
+        async save(voterId, memberId) {
+          const res = await fetch(
+            remoteBase + "/ballots/" + encodeURIComponent(voterId) + ".json",
+            {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(memberId)
+            }
+          );
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return this.load();
+        }
+      };
+
+      /* ---------- GitHub 同步：票存在仓库的 votes.json 里 ---------- */
+      function detectRepo() {
+        if (GITHUB_OWNER && GITHUB_REPO) {
+          return { owner: GITHUB_OWNER, repo: GITHUB_REPO };
+        }
+        if (!/\.github\.io$/.test(location.hostname)) return null;
+        const owner = location.hostname.split(".")[0];
+        const seg = location.pathname.split("/").filter(Boolean);
+        return { owner: owner, repo: seg.length ? seg[0] : owner + ".github.io" };
+      }
+
+      const ghRepo = detectRepo();
+      const ghRawBase = ghRepo
+        ? "https://raw.githubusercontent.com/" +
+          ghRepo.owner +
+          "/" +
+          ghRepo.repo +
+          "/" +
+          GITHUB_BRANCH
+        : "";
+
+      /* 读一个地址并解析成票箱；GitHub API 返回的是 base64，要先解码 */
+      async function fetchVotes(url) {
+        const res = await fetch(
+          url + (url.indexOf("?") === -1 ? "?" : "&") + "t=" + Date.now(),
+          { cache: "no-store" }
+        );
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        let data = await res.json();
+        if (data && typeof data.content === "string") {
+          const bin = atob(data.content.replace(/\n/g, ""));
+          const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+          data = JSON.parse(new TextDecoder().decode(bytes));
+        }
+        return data || {};
+      }
+
+      const githubStore = {
+        name: "github",
+        async load() {
+          // 几个镜像同时读，谁的 updatedAt 最新就用谁（raw 在国内常被墙，jsDelivr 能顶上）
+          const urls = ghRepo
+            ? [
+                ghRawBase + "/votes.json",
+                "https://api.github.com/repos/" +
+                  ghRepo.owner +
+                  "/" +
+                  ghRepo.repo +
+                  "/contents/votes.json?ref=" +
+                  GITHUB_BRANCH,
+                "https://cdn.jsdelivr.net/gh/" +
+                  ghRepo.owner +
+                  "/" +
+                  ghRepo.repo +
+                  "@" +
+                  GITHUB_BRANCH +
+                  "/votes.json",
+                "votes.json"
+              ]
+            : ["votes.json"];
+
+          const results = await Promise.allSettled(urls.map(fetchVotes));
+          const good = results
+            .filter((r) => r.status === "fulfilled")
+            .map((r) => r.value);
+          if (!good.length) throw new Error("读不到 votes.json");
+
+          good.sort(
+            (a, b) =>
+              new Date(b.updatedAt || 0).getTime() -
+              new Date(a.updatedAt || 0).getTime()
+          );
+          const data = good[0];
+          updatedAt = data.updatedAt || "";
+          return data.ballots || {};
+        },
+        // GitHub 上不能直接写，投票靠提交 issue 完成，所以这里不返回数据
+        submit(memberId) {
+          const target = members.find((m) => m.id === memberId);
+          const title = "vote:" + memberId;
+          const body =
+            "投票给 " +
+            target.name +
+            "（编号 " +
+            memberId +
+            "）\n\n" +
+            "这条 issue 由网页自动生成，统计脚本只读标题，请不要修改标题。";
+          const url =
+            "https://github.com/" +
+            ghRepo.owner +
+            "/" +
+            ghRepo.repo +
+            "/issues/new?title=" +
+            encodeURIComponent(title) +
+            "&body=" +
+            encodeURIComponent(body);
+          window.open(url, "_blank", "noopener");
+        }
+      };
+
+      let store = REMOTE_DB_URL
+        ? remoteStore
+        : ghRepo
+        ? githubStore
+        : localStore;
+
+      /* 我在票箱里的键：本机模式用随机ID，GitHub 模式用 GitHub 用户名 */
+      function myKey() {
+        if (store.name === "github") {
+          return (localStorage.getItem(GH_USER_KEY) || "").trim();
+        }
+        return getVoterId();
+      }
+
+      /* ---------- 统计 ---------- */
+      function tally() {
+        const counts = {};
+        members.forEach((m) => (counts[m.id] = 0));
+        Object.keys(ballots).forEach((voter) => {
+          const target = ballots[voter];
+          if (counts[target] !== undefined) counts[target] += 1;
+        });
+        return counts;
+      }
+
+      /* ---------- 画界面 ---------- */
+      function render() {
+        const counts = tally();
+        const total = Object.values(counts).reduce((a, b) => a + b, 0);
+        const max = Math.max(1, ...Object.values(counts));
+
+        members.forEach((m) => {
+          const n = counts[m.id];
+          const isMine = myVote === m.id;
+          const isPending = !isMine && pending === m.id;
+          m.countEl.textContent = n;
+          m.barEl.style.width = (n / max) * 100 + "%";
+          m.card.classList.toggle("voted", isMine);
+          m.card.classList.toggle("pending", isPending);
+
+          if (isMine) {
+            m.btn.textContent = "已投票";
+            m.btn.className = "vote-btn done";
+          } else if (isPending) {
+            m.btn.textContent = "待确认";
+            m.btn.className = "vote-btn pending";
+          } else if (myVote) {
+            m.btn.textContent = "改投给他";
+            m.btn.className = "vote-btn change";
+          } else {
+            m.btn.textContent = "投一票";
+            m.btn.className = "vote-btn";
+          }
+          m.btn.disabled = busy;
+        });
+
+        totalEl.textContent = total;
+
+        // 光荣榜：票数多的在前，同票按原本的辈分顺序
+        const ranked = members
+          .slice()
+          .sort((a, b) => counts[b.id] - counts[a.id] || a.order - b.order);
+
+        honorList.innerHTML = "";
+        ranked.forEach((m, i) => {
+          const n = counts[m.id];
+          const li = document.createElement("li");
+          li.className =
+            "honor-item" +
+            (i < 3 ? " top" + (i + 1) : "") +
+            (myVote === m.id ? " mine" : "");
+          li.innerHTML =
+            '<span class="honor-rank">' +
+            (i + 1) +
+            "</span>" +
+            '<span class="honor-name">' +
+            m.name +
+            "</span>" +
+            '<span class="honor-bar"><i style="width:' +
+            (n / max) * 100 +
+            '%"></i></span>' +
+            '<span class="honor-count"><b>' +
+            n +
+            "</b> 票</span>";
+          honorList.appendChild(li);
+        });
+
+        const isGh = store.name === "github";
+        modeChip.textContent = isGh
+          ? "GitHub 同步"
+          : store.name === "remote"
+          ? "联网模式"
+          : "本机模式";
+        modeChip.classList.toggle("remote", store.name !== "local");
+
+        updatedAtEl.textContent = "";
+        if (isGh && updatedAt) {
+          const d = new Date(updatedAt);
+          if (!isNaN(d)) {
+            updatedAtEl.textContent =
+              "更新于 " + d.toLocaleString("zh-CN", { hour12: false });
+          }
+        }
+
+        ghRow.hidden = !isGh;
+        if (isGh) {
+          const me = (localStorage.getItem(GH_USER_KEY) || "").trim();
+          ghHint.textContent = me
+            ? "已记住 " + me
+            : "填了才能显示「我的票」";
+        }
+
+        if (isGh) {
+          voteTip.textContent = ghError
+            ? "没读到 votes.json：请确认仓库是公开的、根目录有这个文件、并且已经上传了统计脚本。"
+            : "点「投一票」会跳到 GitHub 提交一条 issue，用你自己的账号提交，所以一人只有一票；改投就是再提一条，统计脚本只认你最新的一条。提交后约半分钟刷新可见。";
+        } else if (store.name === "remote") {
+          voteTip.textContent =
+            "每人只有一票，改投会把你原来那一票挪过去，不会多出票。";
+        } else {
+          voteTip.textContent =
+            "每人只有一票。提示：票数现在只存在你自己的浏览器里，别人看不到——把网页传到 GitHub Pages 就能自动变成全网同步。";
+        }
+      }
+
+      /* ---------- 提示条 ---------- */
+      let toastTimer = null;
+      function toast(text) {
+        toastEl.textContent = text;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+      }
+
+      /* ---------- 拉票数 ---------- */
+      async function refresh(silent) {
+        try {
+          ballots = await store.load();
+          ghError = false;
+          const key = myKey();
+          myVote = key && ballots[key] ? ballots[key] : null;
+          if (pending && myVote === pending) {
+            pending = null;
+            localStorage.removeItem(PENDING_KEY);
+          }
+          if (!silent) toast("票数已刷新");
+        } catch (err) {
+          if (store === remoteStore) {
+            // 联网失败就退回本机模式，保证页面照样能用
+            store = localStore;
+            ballots = await localStore.load();
+            myVote = ballots[getVoterId()] || null;
+            toast("连不上服务器，已退回本机模式");
+          } else if (store === githubStore) {
+            ballots = {};
+            myVote = null;
+            ghError = true;
+            if (!silent) toast("没读到 votes.json");
+          } else if (!silent) {
+            toast("刷新失败");
+          }
+        }
+        render();
+      }
+
+      /* ---------- 投票 / 改投 ---------- */
+      async function vote(memberId) {
+        if (busy) return;
+        const target = members.find((m) => m.id === memberId);
+
+        if (store.name === "github") {
+          if (myVote === memberId) {
+            toast("你已经投给他了");
+            return;
+          }
+          pending = memberId;
+          localStorage.setItem(PENDING_KEY, memberId);
+          store.submit(memberId);
+          toast("已打开 GitHub，点 Submit 后约半分钟生效");
+          render();
+          return;
+        }
+
+        if (myVote === memberId) {
+          toast("你已经投给他了");
+          return;
+        }
+        const previous = myVote;
+        busy = true;
+        myVote = memberId; // 先乐观更新，界面立刻有反馈
+        render();
+
+        try {
+          ballots = await store.save(getVoterId(), memberId);
+          toast(previous ? "已改投给 " + target.name : "已投给 " + target.name);
+        } catch (err) {
+          myVote = previous;
+          toast("网络开小差了，这一票没投上");
+        } finally {
+          busy = false;
+          render();
+        }
+      }
+
+      members.forEach((m) => {
+        m.btn.addEventListener("click", () => vote(m.id));
+      });
+      refreshBtn.addEventListener("click", () => refresh(false));
+
+      ghUserInput.value = localStorage.getItem(GH_USER_KEY) || "";
+      ghSaveBtn.addEventListener("click", () => {
+        const name = ghUserInput.value.trim();
+        if (name) {
+          localStorage.setItem(GH_USER_KEY, name);
+          toast("已记住 " + name);
+        } else {
+          localStorage.removeItem(GH_USER_KEY);
+          toast("已清除用户名");
+        }
+        refresh(true);
+      });
+
+      refresh(true);
+    </script>
+
+    <!-- ============ 老五彩蛋：点击图片切换幼年照 ============ -->
+    <script>
+      (function () {
+        const box = document.getElementById("photo-05");
+        if (!box) return;
+
+        const img = box.querySelector("img");
+        const ORIG_SRC = box.dataset.orig;
+        const EGG_SRC = box.dataset.egg;
+        const ORIG_ALT = img.alt;
+        const EGG_ALT = "幼年老五";
+        let young = false;
+
+        // 先偷偷把童年照下载好，免得第一次点击时白闪一下
+        const preload = new Image();
+        preload.src = EGG_SRC;
+
+        function render() {
+          img.src = young ? EGG_SRC : ORIG_SRC;
+          img.alt = young ? EGG_ALT : ORIG_ALT;
+          box.classList.toggle("is-young", young);
+          box.setAttribute("aria-pressed", young ? "true" : "false");
+          box.title = young
+            ? "再点一下，变回现在的老五"
+            : "点一下，看看小时候的老五";
+        }
+
+        function toggle() {
+          young = !young;
+          render();
+        }
+
+        box.addEventListener("click", toggle);
+        box.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+            e.preventDefault();
+            toggle();
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
